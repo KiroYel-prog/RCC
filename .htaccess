@@ -1,0 +1,6 @@
+﻿Options -Indexes -MultiViews
+RewriteEngine On
+
+# Redirect everything to public/
+RewriteCond %{REQUEST_URI} !^/RCC/public/
+RewriteRule ^(.*)$ /RCC/public/$1 [L,R=301]

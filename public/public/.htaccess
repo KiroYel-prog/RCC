@@ -1,0 +1,7 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+RewriteBase /certificate-system/public/
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

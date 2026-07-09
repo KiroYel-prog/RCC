@@ -1,0 +1,198 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class CertificateLayout extends Model
+{
+    protected $fillable = ['event_id', 'fields', 'logos'];
+
+    protected $casts = [
+        'fields' => 'array',
+        'logos'  => 'array',
+    ];
+
+    public function event()
+    {
+        return $this->belongsTo(Event::class);
+    }
+
+    public static function defaultFields(): array
+    {
+        return [
+            [
+                'key'       => 'member_name',
+                'label'     => 'Member Name',
+                'value'     => '{{member_name}}',
+                'x'         => 50,
+                'y'         => 45,
+                'fontSize'  => 32,
+                'fontWeight'=> 'bold',
+                'color'     => '#c0392b',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'event_title',
+                'label'     => 'Event Title',
+                'value'     => '{{event_title}}',
+                'x'         => 50,
+                'y'         => 58,
+                'fontSize'  => 20,
+                'fontWeight'=> 'bold',
+                'color'     => '#1a1a2e',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'event_date',
+                'label'     => 'Event Date',
+                'value'     => '{{event_date}}',
+                'x'         => 50,
+                'y'         => 67,
+                'fontSize'  => 13,
+                'fontWeight'=> 'normal',
+                'color'     => '#555555',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'event_location',
+                'label'     => 'Event Location',
+                'value'     => '{{event_location}}',
+                'x'         => 50,
+                'y'         => 73,
+                'fontSize'  => 13,
+                'fontWeight'=> 'normal',
+                'color'     => '#555555',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'event_description',
+                'label'     => 'Event Description',
+                'value'     => '{{event_description}}',
+                'x'         => 50,
+                'y'         => 80,
+                'fontSize'  => 11,
+                'fontWeight'=> 'normal',
+                'color'     => '#777777',
+                'align'     => 'center',
+                'visible'   => false,
+            ],
+            [
+                'key'       => 'cert_label',
+                'label'     => 'Certificate Label',
+                'value'     => 'Certificate of Attendance',
+                'x'         => 50,
+                'y'         => 20,
+                'fontSize'  => 14,
+                'fontWeight'=> 'normal',
+                'color'     => '#888888',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'cert_title',
+                'label'     => 'Certificate Title',
+                'value'     => 'Certificate',
+                'x'         => 50,
+                'y'         => 30,
+                'fontSize'  => 40,
+                'fontWeight'=> 'bold',
+                'color'     => '#1a1a2e',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'presented_to',
+                'label'     => 'Presented To Text',
+                'value'     => 'This is to certify that',
+                'x'         => 50,
+                'y'         => 40,
+                'fontSize'  => 13,
+                'fontWeight'=> 'normal',
+                'color'     => '#666666',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'attended_text',
+                'label'     => 'Attended Text',
+                'value'     => 'has successfully attended',
+                'x'         => 50,
+                'y'         => 53,
+                'fontSize'  => 13,
+                'fontWeight'=> 'normal',
+                'color'     => '#666666',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'generated_date',
+                'label'     => 'Generated Date',
+                'value'     => '{{generated_date}}',
+                'x'         => 50,
+                'y'         => 90,
+                'fontSize'  => 10,
+                'fontWeight'=> 'normal',
+                'color'     => '#aaaaaa',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'cert_description',
+                'label'     => 'Certificate Description (Auto-generated)',
+                'value'     => '{{cert_description}}',
+                'x'         => 50,
+                'y'         => 62,
+                'fontSize'  => 11,
+                'fontWeight'=> 'normal',
+                'color'     => '#555555',
+                'align'     => 'center',
+                'visible'   => false,
+                'textWidth' => 70,
+            ],
+            [
+                'key'       => 'facilitator_name',
+                'label'     => 'Facilitator Name',
+                'value'     => '{{facilitator_name}}',
+                'x'         => 50,
+                'y'         => 83,
+                'fontSize'  => 14,
+                'fontWeight'=> 'bold',
+                'color'     => '#1a1a2e',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'facilitator_label',
+                'label'     => 'Facilitator Label',
+                'value'     => 'Facilitator',
+                'x'         => 50,
+                'y'         => 88,
+                'fontSize'  => 11,
+                'fontWeight'=> 'normal',
+                'color'     => '#888888',
+                'align'     => 'center',
+                'visible'   => true,
+            ],
+            [
+                'key'       => 'facilitator_esign',
+                'label'     => 'Facilitator E-Signature',
+                'value'     => '{{facilitator_esign}}',
+                'x'         => 50,
+                'y'         => 78,
+                'fontSize'  => 0,
+                'fontWeight'=> 'normal',
+                'color'     => '#000000',
+                'align'     => 'center',
+                'visible'   => true,
+                'isImage'   => true,
+                'imgWidth'  => 120,
+                'imgHeight' => 50,
+            ],
+        ];
+    }
+}
