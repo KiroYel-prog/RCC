@@ -20,6 +20,15 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // On Vercel, redirect writable storage to /tmp
+        if (isset($_ENV['VERCEL']) || getenv('VERCEL')) {
+            $tmpStorage = '/tmp/storage';
+            foreach (['framework/cache/data', 'framework/sessions', 'framework/views', 'logs', 'app/public'] as $dir) {
+                @mkdir("$tmpStorage/$dir", 0755, true);
+            }
+            app()->useStoragePath($tmpStorage);
+        }
+
         // Register Brevo API transport (bypasses blocked SMTP ports on Railway)
         Mail::extend('brevo-api', function () {
             return new BrevoApiTransport(config('services.brevo.api_key'));
