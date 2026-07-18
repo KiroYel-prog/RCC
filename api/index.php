@@ -2,7 +2,6 @@
 
 define('LARAVEL_START', microtime(true));
 
-// Vercel read-only filesystem — use /tmp for writable storage
 $tmpStorage = '/tmp/storage';
 @mkdir("$tmpStorage/framework/cache/data", 0755, true);
 @mkdir("$tmpStorage/framework/sessions", 0755, true);
@@ -18,6 +17,14 @@ if (file_exists($maintenance = __DIR__ . '/../storage/framework/maintenance.php'
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$app = require_once __DIR__ . '/../bootstrap/app.php';
-$app->useStoragePath($tmpStorage);
-$app->handleRequest(Illuminate\Http\Request::capture());
+try {
+    $app = require_once __DIR__ . '/../bootstrap/app.php';
+    $app->useStoragePath($tmpStorage);
+    $app->handleRequest(Illuminate\Http\Request::capture());
+} catch (\Throwable $e) {
+    http_response_code(500);
+    echo "<h1>Error</h1>";
+    echo "<p><strong>" . get_class($e) . "</strong>: " . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p>File: " . htmlspecialchars($e->getFile()) . ":" . $e->getLine() . "</p>";
+    echo "<pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>";
+}
