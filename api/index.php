@@ -20,11 +20,20 @@ require __DIR__ . '/../vendor/autoload.php';
 try {
     $app = require_once __DIR__ . '/../bootstrap/app.php';
     $app->useStoragePath($tmpStorage);
-    $app->handleRequest(Illuminate\Http\Request::capture());
+    
+    $request = Illuminate\Http\Request::capture();
+    $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+    $response = $kernel->handle($request);
+    
+    // Debug: show response info before sending
+    error_log("Response status: " . $response->getStatusCode());
+    error_log("Response content length: " . strlen($response->getContent()));
+    
+    $response->send();
+    $kernel->terminate($request, $response);
 } catch (\Throwable $e) {
     http_response_code(500);
-    echo "<h1>Error</h1>";
-    echo "<p><strong>" . get_class($e) . "</strong>: " . htmlspecialchars($e->getMessage()) . "</p>";
-    echo "<p>File: " . htmlspecialchars($e->getFile()) . ":" . $e->getLine() . "</p>";
-    echo "<pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>";
+    echo "<h1>" . get_class($e) . "</h1>";
+    echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p>" . htmlspecialchars($e->getFile()) . ":" . $e->getLine() . "</p>";
 }
