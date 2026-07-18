@@ -1,7 +1,6 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": "composer install --no-dev --optimize-autoloader",
   "outputDirectory": "public",
   "functions": {
     "api/index.php": {
