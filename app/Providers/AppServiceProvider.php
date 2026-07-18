@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\BrevoApiTransport;
 
@@ -11,6 +10,22 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // On Vercel (production), filesystem is read-only except /tmp
+        // So redirect all storage writes to /tmp
+        if (config('app.env') === 'production' && is_dir('/tmp')) {
+            $tmpStorage = '/tmp/storage';
+            foreach ([
+                'framework/cache/data',
+                'framework/sessions',
+                'framework/views',
+                'logs',
+                'app/public',
+            ] as $dir) {
+                @mkdir("$tmpStorage/$dir", 0755, true);
+            }
+            $this->app->useStoragePath($tmpStorage);
+        }
+
         // Override DomPDF config to handle missing GD
         $this->app->resolving('dompdf.wrapper', function ($pdf) {
             $pdf->getDomPDF()->set_option('isPhpEnabled', false);
@@ -20,16 +35,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // On Vercel, redirect writable storage to /tmp
-        if (isset($_ENV['VERCEL']) || getenv('VERCEL')) {
-            $tmpStorage = '/tmp/storage';
-            foreach (['framework/cache/data', 'framework/sessions', 'framework/views', 'logs', 'app/public'] as $dir) {
-                @mkdir("$tmpStorage/$dir", 0755, true);
-            }
-            app()->useStoragePath($tmpStorage);
-        }
-
-        // Register Brevo API transport (bypasses blocked SMTP ports on Railway)
+        // Register Brevo API transport
         Mail::extend('brevo-api', function () {
             return new BrevoApiTransport(config('services.brevo.api_key'));
         });
